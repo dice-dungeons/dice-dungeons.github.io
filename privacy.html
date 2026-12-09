@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad / Privacy Policy – Dice &amp; Dungeons: Dark Times</title>
+<link rel="icon" type="image/png" href="Assets/icon.png">
+<style>
+  :root { --bg: #15111b; --panel: #1f1828; --gold: #e4ab3f; --gold-dark: #8a6420; --text: #e1d3ce; --muted: #a99c97; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); font-family: Georgia, "Times New Roman", serif; line-height: 1.6;
+    background: radial-gradient(ellipse at top, #2a2033 0%, var(--bg) 60%) fixed, var(--bg);
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 64px 20px 40px; }
+  .lang { position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; }
+  .lang button {
+    background: transparent; color: var(--muted); border: 1px solid #3a2f44;
+    font: inherit; font-size: 13px; padding: 3px 9px; cursor: pointer; border-radius: 3px;
+  }
+  .lang button.on { color: var(--gold); border-color: var(--gold-dark); }
+  .back { position: absolute; top: 14px; left: 16px; color: var(--gold); text-decoration: none; font-size: 14px; }
+  .back:hover { text-decoration: underline; }
+  .logo { display: block; width: 100%; max-width: 420px; height: auto; margin: -30px auto 0; image-rendering: pixelated; }
+  article { background: var(--panel); border: 2px solid #3a2f44; padding: 28px 30px; box-shadow: inset 0 0 0 1px #0d0a11; }
+  h1 { color: var(--gold); font-weight: normal; font-size: 1.7em; margin: 0 0 4px; }
+  .date { color: var(--muted); margin: 0 0 20px; font-size: .95em; }
+  h2 { color: var(--gold); font-weight: normal; font-size: 1.2em; margin: 26px 0 6px; }
+  p, li { color: var(--text); }
+  ul { padding-left: 22px; margin: 6px 0; }
+  a { color: var(--gold); }
+  [data-only] { display: none; }
+  html[lang="es"] [data-only="es"], html[lang="en"] [data-only="en"] { display: block; }
+  footer { text-align: center; color: var(--muted); margin-top: 26px; font-size: .95em; }
+  @media (max-width: 560px) { article { padding: 22px 18px; } }
+  /* Fondo: los ladrillos en el centro, que se difuminan hacia el morado en los costados */
+  body { position: relative; }
+  body::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; z-index: -1; pointer-events: none;
+    width: min(var(--bricks-w), 100%); transform: translateX(-50%);
+    background: url("Assets/background1.png") center top / 1024px 500px repeat;
+    image-rendering: pixelated; opacity: .6;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--bricks-fade), #000 calc(100% - var(--bricks-fade)), transparent);
+            mask-image: linear-gradient(to right, transparent, #000 var(--bricks-fade), #000 calc(100% - var(--bricks-fade)), transparent);
+  }
+  /* CAMBIO: los ladrillos solo detrás del contenido; se difuminan en una franja corta a cada lado */
+  :root { --bricks-w: 940px; --bricks-fade: 90px; }
+  @media (max-width: 760px) { :root { --bricks-fade: 20px; } }</style>
+</head>
+<body>
+
+<a class="back" href="./" data-es="← Inicio" data-en="← Home"></a>
+<div class="lang">
+  <button type="button" data-set-lang="es">ES</button>
+  <button type="button" data-set-lang="en">EN</button>
+</div>
+
+<div class="wrap">
+  <a href="./"><img class="logo" src="Assets/gameName1.png" width="512" height="250" alt="Dice &amp; Dungeons: Dark Times"></a>
+
+  <!-- ESPAÑOL -->
+  <article data-only="es">
+    <h1>Política de privacidad</h1>
+    <p class="date">Última actualización: 9 de diciembre de 2026</p>
+
+    <p>Esta política de privacidad explica cómo el juego Dice &amp; Dungeons: Dark Times para Android («el Juego»), desarrollado por TejonDev, trata la información.</p>
+
+    <h2>Información que no recopilamos</h2>
+    <p>El Juego no pide ni recopila información personal como nombre, correo electrónico, edad, fecha de nacimiento, número de teléfono o contactos.</p>
+
+    <h2>Datos del juego</h2>
+    <p>Tu progreso (personajes, objetos, oro y configuración) se guarda en tu dispositivo. Si inicias sesión con Google Play Juegos, tu progreso también puede guardarse en tu cuenta de Google con el guardado en la nube de Google Play Juegos. Esos datos los maneja Google según su propia política de privacidad, y nosotros no los recibimos.</p>
+
+    <h2>Reportes de errores y problemas</h2>
+    <p>Para encontrar y corregir errores, el Juego puede enviarnos reportes técnicos:</p>
+    <ul>
+      <li>de forma automática, cuando el Juego se cierra por un error inesperado;</li>
+      <li>cuando decides enviar uno con el botón «Reportar un problema».</li>
+    </ul>
+    <p>Un reporte contiene:</p>
+    <ul>
+      <li>la versión del juego;</li>
+      <li>la marca, el modelo y la versión de Android del dispositivo, y el tamaño de la pantalla;</li>
+      <li>en qué parte del Juego ocurrió el problema;</li>
+      <li>el mensaje técnico del error;</li>
+      <li>el texto que escribas, si escribes uno;</li>
+      <li>un identificador anónimo y aleatorio que crea el Juego, que solo sirve para agrupar los reportes de una misma instalación.</li>
+    </ul>
+    <p>Los reportes no incluyen tu nombre, correo ni datos de ninguna cuenta. Se guardan en Formularios y Hojas de cálculo de Google, y solo se usan para corregir problemas. Te pedimos que no escribas datos personales en tus reportes.</p>
+
+    <h2>Juego en línea</h2>
+    <p>Cuando juegas en línea, el Juego se conecta con los dispositivos de otros jugadores o con nuestro servidor de juego para intercambiar las jugadas. Como cualquier conexión a internet, esto usa tu dirección IP, que no se guarda ni se usa para nada más.</p>
+
+    <h2>Publicidad</h2>
+    <p>El Juego muestra anuncios con recompensa opcionales a través de Google AdMob. Tú eliges verlos, por ejemplo para duplicar tu oro. Google AdMob puede recopilar y usar el identificador de publicidad de tu dispositivo, tu ubicación aproximada e información sobre cómo interactúas con los anuncios para mostrarlos y medirlos. En el Espacio Económico Europeo, el Reino Unido y otras regiones donde es obligatorio, el Juego te pide tu consentimiento antes de mostrar anuncios personalizados. Puedes restablecer o eliminar tu identificador de publicidad en la configuración de tu dispositivo (Configuración &gt; Google &gt; Anuncios).</p>
+    <p>Más información: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a></p>
+
+    <h2>Servicios de terceros</h2>
+    <ul>
+      <li>Google AdMob: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+      <li>Servicios de juegos de Google Play: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+    </ul>
+
+    <h2>Niños</h2>
+    <p>El Juego no está dirigido a menores de 13 años y no recopilamos a sabiendas información de ellos.</p>
+
+    <h2>Conservación y eliminación de datos</h2>
+    <p>Los reportes de errores se guardan solo el tiempo necesario para corregir los problemas. Para borrar los datos del Juego, puedes desinstalarlo o borrar sus datos. Si quieres que eliminemos un reporte que enviaste, escríbenos e indícanos, si puedes, la fecha aproximada y el modelo de tu dispositivo.</p>
+
+    <h2>Cambios</h2>
+    <p>Podemos actualizar esta política. La fecha de arriba indica la versión más reciente.</p>
+
+    <h2>Contacto</h2>
+    <p><a href="mailto:tejongames@gmail.com">tejongames@gmail.com</a></p>
+  </article>
+
+  <!-- ENGLISH -->
+  <article data-only="en">
+    <h1>Privacy Policy</h1>
+    <p class="date">Last updated: December 9, 2026</p>
+
+    <p>This privacy policy explains how the game Dice &amp; Dungeons: Dark Times for Android ("the Game"), developed by TejonDev, handles information.</p>
+
+    <h2>Information we do not collect</h2>
+    <p>The Game does not ask for or collect personal information such as your name, email address, age, date of birth, phone number or contacts.</p>
+
+    <h2>Game data</h2>
+    <p>Your progress (characters, items, gold and settings) is saved on your device. If you sign in with Google Play Games, your progress can also be saved in your Google account through Google Play Games cloud saves. That data is handled by Google under its own privacy policy, and we do not receive it.</p>
+
+    <h2>Error and problem reports</h2>
+    <p>To find and fix bugs, the Game can send us technical reports:</p>
+    <ul>
+      <li>automatically, when the Game closes because of an unexpected error;</li>
+      <li>when you choose to send one with the "Report a problem" button.</li>
+    </ul>
+    <p>A report contains:</p>
+    <ul>
+      <li>the game version;</li>
+      <li>the device brand, model and Android version, and the screen size;</li>
+      <li>where in the Game the problem happened;</li>
+      <li>the technical error message;</li>
+      <li>the text you write, if any;</li>
+      <li>a random anonymous identifier created by the Game, which is used only to group reports from the same installation.</li>
+    </ul>
+    <p>Reports do not include your name, email or any account information. They are stored with Google Forms and Google Sheets, and they are used only to fix problems. Please do not write personal information in your reports.</p>
+
+    <h2>Online play</h2>
+    <p>When you play online, the Game connects to other players' devices or to our game server to exchange game moves. Like any internet connection, this uses your IP address, which is not stored or used for any other purpose.</p>
+
+    <h2>Advertising</h2>
+    <p>The Game shows optional rewarded ads through Google AdMob. You choose to watch them, for example to double your gold. Google AdMob may collect and use your device's advertising ID, approximate location, and information about how you interact with ads to show and measure ads. In the European Economic Area, the United Kingdom and other regions where it is required, the Game asks for your consent before showing personalized ads. You can reset or delete your advertising ID in your device settings (Settings &gt; Google &gt; Ads).</p>
+    <p>More information: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a></p>
+
+    <h2>Third-party services</h2>
+    <ul>
+      <li>Google AdMob: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+      <li>Google Play Games Services: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>The Game is not directed at children under 13, and we do not knowingly collect information from them.</p>
+
+    <h2>Data retention and deletion</h2>
+    <p>Error reports are kept only as long as they are needed to fix problems. To delete your game data, you can uninstall the Game or clear its data. If you want us to delete a report you sent, write to us and, if possible, tell us the approximate date and your device model.</p>
+
+    <h2>Changes</h2>
+    <p>We may update this policy. The date at the top shows the latest version.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:tejongames@gmail.com">tejongames@gmail.com</a></p>
+  </article>
+
+  <footer>© 2026 TejonDev</footer>
+</div>
+
+<script>
+  // Mismo idioma que la página principal (se recuerda entre las dos)
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-" + lang);
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-set-lang") === lang);
+    });
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var browser = (navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+  setLang(saved === "es" || saved === "en" ? saved : browser);
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); });
+  });
+</script>
+</body>
+</html>

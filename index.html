@@ -3,19 +3,265 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dice &amp; Dungeons</title>
+<title>Dice &amp; Dungeons: Dark Times</title>
+<meta name="description" content="Dice &amp; Dungeons: Dark Times, un Roguelite de azar y mazmorras para Android.">
+<meta property="og:title" content="Dice &amp; Dungeons: Dark Times">
+<meta property="og:description" content="Un Roguelite de azar y mazmorras. Elige tu cazador y entra a explorar lugares perdidos solo o en equipo, donde te enfrentarás a enemigos y jefes temibles.">
+<meta property="og:image" content="https://dice-dungeons.github.io/Assets/banner1.png">
+<link rel="icon" type="image/png" href="Assets/icon.png">
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-         background: #1b1622; color: #e8e0d0; font-family: Georgia, serif; text-align: center; }
-  h1 { color: #E4AB3F; font-size: 2.4em; margin: 0 0 .3em; }
-  p { margin: .4em 0; opacity: .85; }
-</style>
+  :root {
+    --bg: #15111b;
+    --panel: #1f1828;
+    --gold: #e4ab3f;
+    --gold-dark: #8a6420;
+    --text: #e1d3ce;
+    --muted: #a99c97;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #2a2033 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.5;
+  }
+  img.pixel { image-rendering: pixelated; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  /* Idioma */
+  .lang { position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; }
+  .lang button {
+    background: transparent; color: var(--muted); border: 1px solid #3a2f44;
+    font: inherit; font-size: 13px; padding: 3px 9px; cursor: pointer; border-radius: 3px;
+  }
+  .lang button.on { color: var(--gold); border-color: var(--gold-dark); }
+
+  /* Portada */
+  header.wrap { text-align: center; padding-top: 64px; padding-bottom: 32px; }
+  .banner { width: 100%; max-width: 680px; height: auto; display: block; margin: -30px auto -40px;
+            filter: drop-shadow(0 8px 18px rgba(0,0,0,.7)); }
+  .tagline { font-size: 1.25em; margin: 28px auto 8px; max-width: 620px; }
+  .sub { color: var(--muted); margin: 0 auto 28px; max-width: 620px; }
+
+  /* CAMBIO: el botón usa el mismo marco que las tarjetas (sprStatsSlot); al apretarlo baja un poco */
+  .play {
+    display: inline-flex; align-items: center; gap: 22px;
+    color: #e1d3ce; text-decoration: none; text-shadow: 0 2px 0 #0d0a11;
+    border: 18px solid transparent;
+    border-image: url("Assets/ui/panel.png") 6 fill / 18px / 0 stretch;
+    image-rendering: pixelated;
+    padding: 10px 26px 10px 10px; font-size: 2em; text-align: left;
+    box-shadow: 0 10px 24px rgba(0,0,0,.5);
+    transition: transform .06s;
+  }
+  .play:hover { filter: brightness(1.15); }
+  .play:active { transform: translateY(4px); box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+  .play img { width: 96px; height: 96px; border: 3px solid #3a2f44; }
+  .play small { display: block; font-size: .6em; color: var(--muted); }
+  .play strong { font-weight: normal; color: var(--gold); }
+  .soon { display: block; margin-top: 14px; color: var(--muted); font-size: .9em; }
+
+  /* Separador */
+  .sep { display: flex; align-items: center; gap: 14px; margin: 48px 0 28px; }
+  .sep::before, .sep::after { content: ""; flex: 1; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark), transparent); }
+  .sep h2 { margin: 0; color: var(--gold); font-weight: normal; font-size: 1.6em; letter-spacing: .5px; }
+
+  /* Características */
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  @media (max-width: 940px) { .features { grid-template-columns: repeat(2, 1fr); } } /* CAMBIO: 2 y 2, nunca 3 y 1 */
+  @media (max-width: 480px) { .features { grid-template-columns: 1fr; } }
+  /* En el celular el botón es más chico para que entre en la pantalla */
+  @media (max-width: 560px) {
+    .play { font-size: 1.45em; gap: 14px; padding: 6px 14px 6px 6px; }
+    .play img { width: 64px; height: 64px; }
+  }
+  /* CAMBIO: las tarjetas usan el marco de los mensajes del juego (sprStatsSlot) y un dibujo del juego arriba */
+  .card {
+    border: 18px solid transparent;
+    border-image: url("Assets/ui/panel.png") 6 fill / 18px / 0 stretch;
+    image-rendering: pixelated;
+    background: radial-gradient(ellipse at center, #26142f 0%, #160f1c 100%) padding-box;
+    padding: 6px 6px 8px; text-align: center;
+    box-shadow: 0 10px 24px rgba(0,0,0,.5);
+  }
+  .card h3 { margin: 0 0 6px; color: var(--gold); font-weight: normal; font-size: 1.15em; }
+  .card p { margin: 0; color: var(--muted); image-rendering: auto; }
+  .art { height: 156px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; position: relative; }
+  .art img { image-rendering: pixelated; display: block; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+  .dice img { width: 64px; height: 64px; margin: 0 -2px; }
+  .dice img:nth-child(1) { transform: translateY(10px) rotate(-12deg); }
+  .dice img:nth-child(2) { transform: translateY(-14px) rotate(6deg); }
+  .dice img:nth-child(3) { transform: translateY(8px) rotate(14deg); }
+  .swords img { width: 110px; height: 110px; position: absolute; }
+  .swords img:nth-child(2) { transform: scaleX(-1); }
+  .card:hover .art img { animation: bob .6s ease-in-out; }
+  @keyframes bob { 50% { translate: 0 -6px; } }
+
+  /* Capturas */
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%; height: auto; display: block; border: 2px solid #3a2f44;
+    box-shadow: 0 8px 24px rgba(0,0,0,.55); background: #000;
+  }
+  .shots figcaption { text-align: center; color: var(--muted); font-size: .9em; margin-top: 8px; }
+  @media (max-width: 760px) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%;
+             overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+    .shots figure { scroll-snap-align: center; }
+    header.wrap { padding-top: 56px; }
+  }
+
+  /* CAMBIO: la peste negra se reproduce una vez cada vez que se llega al final de la página */
+  .plague {
+    display: block; margin: 40px auto 0; width: 120px; height: 120px;
+    background: url("Assets/ui/plague_strip.png") 0 0 / 1080px 120px no-repeat;
+    image-rendering: pixelated; visibility: hidden;
+  }
+  .plague.anim { visibility: visible; animation: plague .8s steps(8) forwards; }
+  @keyframes plague { to { background-position: -960px 0; } } /* se queda en el último cuadro: la calavera con los huesos */
+
+  footer {
+    margin-top: 24px; padding: 28px 0 40px; text-align: center; color: var(--muted);
+    border-top: 1px solid #2c2335; font-size: .95em;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-bottom: 10px; }
+  /* Fondo: los ladrillos en el centro, que se difuminan hacia el morado en los costados */
+  body { position: relative; }
+  body::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; z-index: -1; pointer-events: none;
+    width: min(var(--bricks-w), 100%); transform: translateX(-50%);
+    background: url("Assets/background1.png") center top / 1024px 500px repeat;
+    image-rendering: pixelated; opacity: .6;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--bricks-fade), #000 calc(100% - var(--bricks-fade)), transparent);
+            mask-image: linear-gradient(to right, transparent, #000 var(--bricks-fade), #000 calc(100% - var(--bricks-fade)), transparent);
+  }
+  /* CAMBIO: los ladrillos solo detrás del contenido; se difuminan en una franja corta a cada lado */
+  :root { --bricks-w: 1140px; --bricks-fade: 90px; }
+  @media (max-width: 760px) { :root { --bricks-fade: 20px; } }</style>
 </head>
 <body>
-  <main>
-    <h1>Dice &amp; Dungeons</h1>
-    <p>Un roguelike de dados y mazmorras.</p>
-    <p>A dice and dungeon roguelike.</p>
-  </main>
+
+<div class="lang">
+  <button type="button" data-set-lang="es">ES</button>
+  <button type="button" data-set-lang="en">EN</button>
+</div>
+
+<header class="wrap">
+  <img class="banner pixel" src="Assets/gameName1.png" width="512" height="250" alt="Dice &amp; Dungeons: Dark Times">
+
+  <p class="tagline"
+     data-es="Un Roguelite de azar y mazmorras."
+     data-en="A Roguelite of chance and dungeons."></p>
+  <p class="sub"
+     data-es="Elige tu cazador y entra a explorar lugares perdidos solo o en equipo, donde te enfrentarás a enemigos y jefes temibles."
+     data-en="Choose your hunter and set out to explore lost places, alone or as a team, where you will face fearsome enemies and bosses."></p>
+
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.tejondev.dicedungeonsdarktimes" target="_blank" rel="noopener">
+    <img class="pixel" src="Assets/icon.png" width="96" height="96" alt="">
+    <span>
+      <small data-es="Disponible en" data-en="Get it on"></small>
+      <strong>Google Play</strong>
+    </span>
+  </a>
+  <span class="soon" data-es="Android · Gratis" data-en="Android · Free"></span>
+</header>
+
+<main class="wrap">
+  <div class="sep"><h2 data-es="El juego" data-en="The game"></h2></div>
+  <section class="features">
+    <div class="card">
+      <div class="art dice"><img src="Assets/ui/dice_attack.png" width="16" height="16" alt=""><img src="Assets/ui/dice_defense.png" width="16" height="16" alt=""><img src="Assets/ui/dice_heal.png" width="16" height="16" alt=""></div>
+      <h3 data-es="Tirá los dados" data-en="Roll the dice"></h3>
+      <p data-es="Cada combate se decide con tus dados, tus habilidades y un poco de suerte. Elegí bien a quién atacar."
+         data-en="Every fight is decided by your dice, your skills and a bit of luck. Choose your targets wisely."></p>
+    </div>
+    <div class="card">
+      <div class="art"><img src="Assets/ui/card_magic.png" width="106" height="156" alt=""></div>
+      <h3 data-es="Cartas y equipo" data-en="Cards and gear"></h3>
+      <p data-es="Juntá cartas, armas y armaduras, forjá en el taller y armá a tu cazador a tu manera."
+         data-en="Collect cards, weapons and armor, forge at the workshop and build your hunter your way."></p>
+    </div>
+    <div class="card">
+      <div class="art"><img src="Assets/ui/rat_king.png" width="96" height="144" alt=""></div>
+      <h3 data-es="Mazmorras y jefes" data-en="Dungeons and bosses"></h3>
+      <p data-es="Alcantarillas, bosques y más, llenos de bestias. Treinta batallas y un jefe esperando al final."
+         data-en="Sewers, forests and more, full of beasts. Thirty battles and a boss waiting at the end."></p>
+    </div>
+    <div class="card">
+      <div class="art swords"><img src="Assets/ui/short_sword.png" width="22" height="22" alt=""><img src="Assets/ui/short_sword.png" width="22" height="22" alt=""></div>
+      <h3 data-es="Solo o con amigos" data-en="Alone or with friends"></h3>
+      <p data-es="Jugá solo o en línea con hasta tres jugadores. Compartan el botín… o no."
+         data-en="Play solo or online with up to three players. Share the loot… or don't."></p>
+    </div>
+  </section>
+
+  <div class="sep"><h2 data-es="Capturas" data-en="Screenshots"></h2></div>
+  <section class="shots">
+    <figure><img data-shot="dungeon" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Elegí la mazmorra" data-en="Choose your dungeon"></figcaption></figure>
+    <figure><img data-shot="battle" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Combate con dados" data-en="Dice combat"></figcaption></figure>
+    <figure><img data-shot="heroes" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Tus cazadores" data-en="Your hunters"></figcaption></figure>
+    <figure><img data-shot="crafting" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Taller y alquimia" data-en="Workshop and alchemy"></figcaption></figure>
+  </section>
+
+  <div class="plague" aria-hidden="true"></div>
+</main>
+
+<footer class="wrap">
+  <div class="links">
+    <a id="privacy" href="privacy.html" data-es="Política de privacidad" data-en="Privacy policy"></a>
+    <a href="mailto:tejongames@gmail.com" data-es="Contacto" data-en="Contact"></a>
+  </div>
+  <div>© 2026 TejonDev</div>
+</footer>
+
+<script>
+  // Idioma: el del navegador (español o inglés); los botones ES/EN lo cambian y se recuerda
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-" + lang);
+    });
+    document.querySelectorAll("[data-shot]").forEach(function (img) {
+      img.src = "Assets/shots/" + img.getAttribute("data-shot") + "_" + lang + ".png";
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-set-lang") === lang);
+    });
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var browser = (navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+  setLang(saved === "es" || saved === "en" ? saved : browser);
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); });
+  });
+
+  // NUEVO: la peste negra se reproduce al llegar abajo; si se sube y se vuelve a bajar, se reproduce de nuevo
+  var plague = document.querySelector(".plague");
+  var plagueSeen = false;
+  function checkPlague() {
+    var r = plague.getBoundingClientRect();
+    var seen = r.top < window.innerHeight - r.height * 0.5 && r.bottom > 0;
+    if (seen && !plagueSeen) {
+      plague.classList.remove("anim");
+      void plague.offsetWidth; // reinicia la animación
+      plague.classList.add("anim");
+    } else if (!seen && plagueSeen) {
+      plague.classList.remove("anim");
+    }
+    plagueSeen = seen;
+  }
+  if (plague) {
+    window.addEventListener("scroll", checkPlague, { passive: true });
+    window.addEventListener("resize", checkPlague);
+    checkPlague();
+  }
+</script>
 </body>
 </html>

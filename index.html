@@ -98,6 +98,12 @@
   .swords img:nth-child(2) { transform: scaleX(-1); }
   .card:hover .art img { animation: bob .6s ease-in-out; }
   @keyframes bob { 50% { translate: 0 -6px; } }
+  /* NUEVO: al pasar el mouse la tarjeta se agranda un poco y, cerca de los bordes, se inclina hacia el cursor */
+  .features { perspective: 900px; }
+  .card { transition: transform .18s ease-out, box-shadow .18s ease-out; will-change: transform; }
+  @media (hover: hover) {
+    .card:hover { box-shadow: 0 18px 34px rgba(0,0,0,.6); z-index: 1; position: relative; }
+  }
 
   /* Capturas */
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -105,6 +111,11 @@
   .shots img {
     width: 100%; height: auto; display: block; border: 2px solid #3a2f44;
     box-shadow: 0 8px 24px rgba(0,0,0,.55); background: #000;
+  }
+  /* NUEVO: al pasar el mouse la captura se agranda un poco (sin girar) */
+  .shots img { transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  @media (hover: hover) {
+    .shots figure:hover img { transform: scale(1.06); box-shadow: 0 18px 34px rgba(0,0,0,.65); position: relative; z-index: 1; }
   }
   .shots figcaption { text-align: center; color: var(--muted); font-size: .9em; margin-top: 8px; }
   @media (max-width: 760px) {
@@ -116,12 +127,12 @@
 
   /* CAMBIO: la peste negra se reproduce una vez cada vez que se llega al final de la página */
   .plague {
-    display: block; margin: 40px auto 0; width: 120px; height: 120px;
-    background: url("Assets/ui/plague_strip.png") 0 0 / 1080px 120px no-repeat;
+    display: block; margin: 40px auto 0; width: 240px; height: 240px; /* CAMBIO: al doble */
+    background: url("Assets/ui/plague_strip.png") 0 0 / 2160px 240px no-repeat;
     image-rendering: pixelated; visibility: hidden;
   }
   .plague.anim { visibility: visible; animation: plague .8s steps(8) forwards; }
-  @keyframes plague { to { background-position: -960px 0; } } /* se queda en el último cuadro: la calavera con los huesos */
+  @keyframes plague { to { background-position: -1920px 0; } } /* se queda en el último cuadro: la calavera con los huesos */
 
   footer {
     margin-top: 24px; padding: 28px 0 40px; text-align: center; color: var(--muted);
@@ -241,6 +252,22 @@
   document.querySelectorAll("[data-set-lang]").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); });
   });
+
+  // NUEVO: tarjetas que se agrandan y se inclinan hacia el cursor (solo con mouse)
+  if (window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".card").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width * 2 - 1;  // -1 (izquierda) a 1 (derecha)
+        var y = (e.clientY - r.top) / r.height * 2 - 1;  // -1 (arriba) a 1 (abajo)
+        // casi nada en el centro, más cerca de los bordes
+        var tx = Math.sign(x) * Math.pow(Math.abs(x), 2.5);
+        var ty = Math.sign(y) * Math.pow(Math.abs(y), 2.5);
+        card.style.transform = "scale(1.05) rotateY(" + (tx * 8).toFixed(2) + "deg) rotateX(" + (-ty * 8).toFixed(2) + "deg)";
+      });
+      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
 
   // NUEVO: la peste negra se reproduce al llegar abajo; si se sube y se vuelve a bajar, se reproduce de nuevo
   var plague = document.querySelector(".plague");

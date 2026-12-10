@@ -106,22 +106,38 @@
   }
 
   /* Capturas */
-  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .shots figure { margin: 0; }
+  /* CAMBIO: carrusel; se ven 4 capturas y las flechas pasan de una en una */
+  .carousel { position: relative; }
+  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+           scrollbar-width: none; padding: 4px 0 10px; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shots figure { margin: 0; flex: 0 0 calc((100% - 48px) / 4); scroll-snap-align: start; }
   .shots img {
     width: 100%; height: auto; display: block; border: 2px solid #3a2f44;
     box-shadow: 0 8px 24px rgba(0,0,0,.55); background: #000;
   }
-  /* NUEVO: al pasar el mouse la captura se agranda un poco (sin girar) */
-  .shots img { transition: transform .18s ease-out, box-shadow .18s ease-out; }
-  @media (hover: hover) {
-    .shots figure:hover img { transform: scale(1.06); box-shadow: 0 18px 34px rgba(0,0,0,.65); position: relative; z-index: 1; }
-  }
   .shots figcaption { text-align: center; color: var(--muted); font-size: .9em; margin-top: 8px; }
+  .carousel .nav {
+    position: absolute; top: calc(50% - 24px); width: 44px; height: 64px; z-index: 2; cursor: pointer;
+    background: rgba(20,14,26,.85); color: var(--gold); border: 1px solid var(--gold-dark);
+    font: inherit; font-size: 2em; line-height: 1; padding: 0 0 4px;
+    transition: opacity .15s, filter .15s;
+  }
+  .carousel .nav:hover { filter: brightness(1.3); }
+  .carousel .nav:disabled { opacity: 0; pointer-events: none; }
+  .carousel .prev { left: -72px; } /* CAMBIO: más hacia los costados, fuera de las capturas */
+  .carousel .next { right: -72px; }
+  @media (max-width: 1110px) { .carousel .prev { left: -46px; } .carousel .next { right: -46px; } }
+  /* NUEVO: la captura ampliada flota encima y no recibe el mouse: solo cuenta la captura sin ampliar */
+  .zoom {
+    position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; opacity: 0; box-sizing: border-box;
+    border: 2px solid var(--gold-dark); background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.8);
+    transform-origin: 0 0; transition: transform .2s ease-out, opacity .2s ease-out;
+  }
+  .zoom.on { opacity: 1; }
   @media (max-width: 760px) {
-    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%;
-             overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
-    .shots figure { scroll-snap-align: center; }
+    .shots figure { flex-basis: 62%; scroll-snap-align: center; }
+    .carousel .nav { display: none; }
     header.wrap { padding-top: 56px; }
   }
 
@@ -183,6 +199,27 @@
 </header>
 
 <main class="wrap">
+  <!-- CAMBIO: las capturas van primero y "El juego" después -->
+  <div class="sep"><h2 data-es="Capturas" data-en="Screenshots"></h2></div>
+  <!-- CAMBIO: carrusel con más capturas -->
+  <div class="carousel">
+  <button type="button" class="nav prev" aria-label="&lt;">&#8249;</button>
+  <section class="shots">
+    <figure><img data-shot="dungeon" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Elegí la mazmorra" data-en="Choose your dungeon"></figcaption></figure>
+    <figure><img data-shot="battle" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Combate con dados" data-en="Dice combat"></figcaption></figure>
+    <figure><img data-shot="boss" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Jefes temibles" data-en="Fearsome bosses"></figcaption></figure>
+    <figure><img data-shot="enemyturn" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="El turno enemigo" data-en="The enemy turn"></figcaption></figure>
+    <figure><img data-shot="cards" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Elegí tus cartas" data-en="Pick your cards"></figcaption></figure>
+    <figure><img data-shot="path" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Elegí tu camino" data-en="Choose your path"></figcaption></figure>
+    <figure><img data-shot="heroes" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Tus cazadores" data-en="Your hunters"></figcaption></figure>
+    <figure><img data-shot="crafting" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Taller y alquimia" data-en="Workshop and alchemy"></figcaption></figure>
+    <figure><img data-shot="bestiary" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="El bestiario" data-en="The bestiary"></figcaption></figure>
+    <figure><img data-shot="online" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Jugá con amigos" data-en="Play with friends"></figcaption></figure>
+  </section>
+  <button type="button" class="nav next" aria-label="&gt;">&#8250;</button>
+  </div>
+  <img class="zoom" alt="" aria-hidden="true">
+
   <div class="sep"><h2 data-es="El juego" data-en="The game"></h2></div>
   <section class="features">
     <div class="card">
@@ -209,14 +246,6 @@
       <p data-es="Jugá solo o en línea con hasta tres jugadores. Compartan el botín… o no."
          data-en="Play solo or online with up to three players. Share the loot… or don't."></p>
     </div>
-  </section>
-
-  <div class="sep"><h2 data-es="Capturas" data-en="Screenshots"></h2></div>
-  <section class="shots">
-    <figure><img data-shot="dungeon" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Elegí la mazmorra" data-en="Choose your dungeon"></figcaption></figure>
-    <figure><img data-shot="battle" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Combate con dados" data-en="Dice combat"></figcaption></figure>
-    <figure><img data-shot="heroes" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Tus cazadores" data-en="Your hunters"></figcaption></figure>
-    <figure><img data-shot="crafting" loading="lazy" width="540" height="1200" alt=""><figcaption data-es="Taller y alquimia" data-en="Workshop and alchemy"></figcaption></figure>
   </section>
 
   <div class="plague" aria-hidden="true"></div>
@@ -263,10 +292,97 @@
         // casi nada en el centro, más cerca de los bordes
         var tx = Math.sign(x) * Math.pow(Math.abs(x), 2.5);
         var ty = Math.sign(y) * Math.pow(Math.abs(y), 2.5);
-        card.style.transform = "scale(1.05) rotateY(" + (tx * 8).toFixed(2) + "deg) rotateX(" + (-ty * 8).toFixed(2) + "deg)";
+        // CAMBIO: giran hasta 14° (antes 8°)
+        card.style.transform = "scale(1.05) rotateY(" + (tx * 14).toFixed(2) + "deg) rotateX(" + (-ty * 14).toFixed(2) + "deg)";
       });
       card.addEventListener("mouseleave", function () { card.style.transform = ""; });
     });
+  }
+
+  // NUEVO: carrusel de capturas; las flechas avanzan de a una captura
+  var shots = document.querySelector(".shots");
+  var prev = document.querySelector(".carousel .prev");
+  var next = document.querySelector(".carousel .next");
+  function shotStep() {
+    var f = shots.querySelector("figure");
+    return f ? f.getBoundingClientRect().width + 16 : shots.clientWidth;
+  }
+  function updateNav() {
+    // CAMBIO: las flechas siempre se ven, porque el carrusel da la vuelta
+    prev.disabled = false;
+    next.disabled = false;
+  }
+  // si se toca varias veces seguidas, cada toque suma una captura aunque el desplazamiento no haya terminado
+  var shotTarget = null, shotTimer = 0;
+  function shotGo(dir) {
+    var step = shotStep();
+    var max = shots.scrollWidth - shots.clientWidth;
+    var cur = shotTarget !== null ? shotTarget : shots.scrollLeft;
+    // CAMBIO: da la vuelta: desde la primera hacia la izquierda va a la última, y desde la última hacia la derecha a la primera
+    if (dir < 0 && cur <= 2) shotTarget = max;
+    else if (dir > 0 && cur >= max - 2) shotTarget = 0;
+    else shotTarget = Math.max(0, Math.min(max, Math.round(cur / step) * step + dir * step));
+    shots.scrollTo({ left: shotTarget });
+    clearTimeout(shotTimer);
+    shotTimer = setTimeout(function () { shotTarget = null; }, 600);
+  }
+  prev.addEventListener("click", function () { shotGo(-1); shotAutoReset(); });
+  next.addEventListener("click", function () { shotGo(1); shotAutoReset(); });
+
+  // NUEVO: cada 5 segundos pasa sola una captura a la derecha; al llegar al final vuelve al principio.
+  // Se pausa mientras el cursor está sobre el carrusel o hay una captura ampliada
+  var shotHover = false, shotAuto = 0;
+  function shotAutoStep() {
+    if (shotHover || document.hidden) return;
+    shotGo(1); // CAMBIO: shotGo ya vuelve a la primera al llegar al final
+  }
+  function shotAutoReset() {
+    clearInterval(shotAuto);
+    shotAuto = setInterval(shotAutoStep, 5000);
+  }
+  var carousel = document.querySelector(".carousel");
+  carousel.addEventListener("mouseenter", function () { shotHover = true; });
+  carousel.addEventListener("mouseleave", function () { shotHover = false; shotAutoReset(); });
+  shots.addEventListener("touchstart", shotAutoReset, { passive: true });
+  shotAutoReset();
+  shots.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
+  updateNav();
+
+  // NUEVO: al pasar el mouse la captura se amplía bastante en una copia flotante que ignora el mouse,
+  // así solo cuenta la captura sin ampliar y no se pasa de una a otra sin querer
+  var zoom = document.querySelector(".zoom");
+  var zoomStart = "";
+  function zoomClose() {
+    zoom.classList.remove("on");
+    if (zoomStart) zoom.style.transform = zoomStart;
+  }
+  if (window.matchMedia("(hover: hover)").matches) {
+    shots.querySelectorAll("figure").forEach(function (fig) {
+      var img = fig.querySelector("img");
+      img.addEventListener("mouseenter", function () {
+        var r = img.getBoundingClientRect();
+        var m = 16;
+        var h = Math.min(window.innerHeight - m * 2, r.height * 2.4);
+        var w = h * r.width / r.height;
+        var left = Math.max(m, Math.min(window.innerWidth - w - m, r.left + r.width / 2 - w / 2));
+        var top = Math.max(m, Math.min(window.innerHeight - h - m, r.top + r.height / 2 - h / 2));
+        zoom.src = img.currentSrc || img.src;
+        zoom.style.left = left + "px"; zoom.style.top = top + "px";
+        zoom.style.width = w + "px"; zoom.style.height = h + "px";
+        // arranca encima de la captura y crece desde ahí
+        zoomStart = "translate(" + (r.left - left) + "px," + (r.top - top) + "px) scale(" + (r.width / w) + ")";
+        zoom.style.transition = "none";
+        zoom.style.transform = zoomStart;
+        void zoom.offsetWidth;
+        zoom.style.transition = "";
+        zoom.style.transform = "none";
+        zoom.classList.add("on");
+      });
+      img.addEventListener("mouseleave", zoomClose);
+    });
+    shots.addEventListener("scroll", zoomClose, { passive: true });
+    window.addEventListener("scroll", zoomClose, { passive: true });
   }
 
   // NUEVO: la peste negra se reproduce al llegar abajo; si se sube y se vuelve a bajar, se reproduce de nuevo
